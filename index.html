@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Barbería - Tarjeta Digital</title>
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="La Barbería - Tarjeta Digital">
+    <meta property="og:description" content="Agenda tus turnos de forma rápida y accede a nuestros servicios digitales desde un solo lugar.">
+    <meta property="og:url" content="https://haroldco45.github.io/barberia-hm/">
+    <meta property="og:image" content="https://haroldco45.github.io/barberia-hm/barberia.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="300">
+    <meta property="og:image:height" content="300">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="La Barbería - Tarjeta Digital">
+    <meta name="twitter:description" content="Agenda tus turnos de forma rápida y accede a nuestros servicios digitales.">
+    <meta name="twitter:image" content="https://haroldco45.github.io/barberia-hm/barberia.png">
+
+    <meta name="theme-color" content="#d4af37">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="La Barbería">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkxhIEJhcmJlcmlhIiwKICAic2hvcnRfbmFtZSI6ICJMYSBCYXJiZXJpYSIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFlMWUxZSIsCiAgInRoZW1lX2NvbG9yIjogIiNkNGFmMzciLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJiYXJiZXJpYS5wbmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0=">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #1a1a1a;
+            --dark-box: #262626;
+            --light-bg: #1e1e1e;
+            --text: #e0e0e0;
+            --danger: #dc3545;
+            --success: #25D366;
+            --blue-edit: #3182ce;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--light-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Encabezado Principal */
+        header {
+            background: var(--dark);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+            color: white;
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            margin: 0 auto 15px;
+            overflow: hidden;
+            background-color: var(--dark-box);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container i {
+            font-size: 50px;
+            color: var(--gold);
+        }
+
+        header h1 {
+            font-size: 24px;
+            letter-spacing: 2px;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navegación interna (Tabs) */
+        .nav-tabs {
+            display: flex;
+            background: var(--dark);
+            border-bottom: 1px solid #333;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom: 3px solid var(--gold);
+            background: #222;
+        }
+
+        /* Contenido de Vistas */
+        .view-content {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        /* Tarjeta Digital / Inicio */
+        .info-card {
+            background: var(--dark-box);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .pqr-box {
+            background: #2d3748;
+            border-left: 4px solid var(--gold);
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        /* Botón de Acción Principal */
+        .btn-action {
+            display: block;
+            background: var(--gold);
+            color: var(--dark);
+            text-align: center;
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 15px 0;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+
+        /* Formularios */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--dark-box);
+            color: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        /* Caja de Notificación de Sincronización */
+        .sync-notification {
+            background: #1c3d27;
+            border: 1px solid #25D366;
+            color: #adffd0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Lista de Precios */
+        .price-category {
+            margin-bottom: 25px;
+            background: var(--dark-box);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .category-title {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #444;
+            font-size: 14px;
+        }
+
+        /* Redes Sociales e Iconos */
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--dark-box);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .icon-wa { color: #25D366; }
+        .icon-ig { color: #E1306C; }
+        .icon-fb { color: #1877F2; }
+        .icon-tk { color: #ffffff; }
+        .icon-map { color: #EA4335; }
+
+        /* Contenedor del Historial de Citas */
+        .history-section {
+            margin-top: 30px;
+            border-top: 2px dashed #444;
+            padding-top: 20px;
+        }
+
+        .history-section h3 {
+            font-size: 16px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-card {
+            background: var(--dark-box);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border-left: 4px solid var(--gold);
+            position: relative;
+        }
+
+        .history-card p {
+            font-size: 13px;
+            margin-bottom: 4px;
+            padding-right: 60px;
+        }
+
+        .card-actions {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-card-action {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 4px;
+            transition: 0.2s;
+        }
+
+        .btn-card-action.edit {
+            color: var(--blue-edit);
+        }
+
+        .btn-card-action.delete {
+            color: var(--danger);
+        }
+
+        .btn-card-action:hover {
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            color: #888;
+            text-align: center;
+            padding: 15px;
+            font-size: 11px;
+            margin-top: auto;
+            border-top: 2px solid var(--gold);
+        }
+
+        footer a { color: var(--gold); text-decoration: none; }
+        
+        .admin-login-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #666;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .btn-excel {
+            background: #107c41;
+            color: white;
+            font-size: 13px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <i class="fa-solid fa-scissors"></i>
+            </div>
+            <h1>LA BARBERÍA</h1>
+            <p>Barrio Colinas del Portal</p>
+        </header>
+
+        <nav class="nav-tabs">
